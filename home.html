@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website - Single Page Application</title>
+
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #1e40af;
+            padding: 12px 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #facc15;
+        }
+
+        /* Menu Button */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, #2563eb, #172554);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #facc15;
+            color: #172554;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* Main Sections */
+        section {
+            padding: 70px 10%;
+            text-align: center;
+            scroll-margin-top: 55px;
+        }
+
+        section h2 {
+            font-size: 30px;
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+
+        section p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* Services */
+        .services {
+            background: #f1f5f9;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .service-card h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 550px;
+            margin: 30px auto 0;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer a {
+            color: #facc15;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer p {
+            margin-top: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+
+            header {
+                padding: 15px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 15px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .service-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MyWebsite</div>
+        <span>Welcome to Our Website</span>
+    </header>
+
+    <!-- Navigation Bar / Menu Bar -->
+    <nav>
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <ul id="navMenu">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#help">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <h1>Welcome to My Website</h1>
+        <p>We provide professional services and solutions for everyone.</p>
+        <a href="#about" class="btn">Explore More</a>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>
+            We are a professional team dedicated to providing quality
+            services to our customers. Our mission is to deliver
+            innovative solutions and create a better experience.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <p>Explore the services we offer to our customers.</p>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>We create modern and responsive websites.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Graphic Design</h3>
+                <p>Creative designs for your business and brand.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Technical Support</h3>
+                <p>We provide reliable technical assistance.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions? Send us a message.</p>
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message"
+                      required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Help Section -->
+    <section id="help">
+        <h2>Help & Support</h2>
+        <p>
+            Need assistance? Our support team is ready to help.
+            Contact us for information, questions, and technical support.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>MyWebsite</h3>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <p>&copy; 2026 MyWebsite. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById("menuBtn");
+        const navMenu = document.getElementById("navMenu");
+
+        menuBtn.addEventListener("click", function () {
+            navMenu.classList.toggle("show");
+
+            const expanded = navMenu.classList.contains("show");
+            menuBtn.setAttribute("aria-expanded", expanded);
+        });
+
+        // Close menu after clicking a navigation link
+        const navLinks = document.querySelectorAll("nav ul li a");
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("show");
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                navLinks.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+            });
+        });
+
+        // Contact Form
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                alert("Thank you! Your message has been received.");
+
+                this.reset();
+            });
+
+    </script>
+
+</body>
+</html>
