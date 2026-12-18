@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Alberto Watches | Luxury Watches & Timeless Style</title>
+
+    <meta name="description"
+    content="Explore Alberto Watches, featuring premium luxury, classic, vintage and modern watches. Discover timeless designs and elegant craftsmanship.">
+
+    <meta name="keywords"
+    content="Alberto Watches, luxury watches, men's watches, classic watches, vintage watches, premium watches">
+
+    <meta name="author" content="Alberto Watches">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical: Replace with your actual domain -->
+    <link rel="canonical" href="https://example.com/">
+
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Alberto Watches | Luxury Collection">
+    <meta property="og:description" content="Discover timeless luxury watches at Alberto.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+    /* GENERAL CSS */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #080808;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    :root {
+        --gold: #d4af37;
+        --dark: #080808;
+        --light: #ffffff;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* NAVBAR */
+
+    header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(8,8,8,0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #292929;
+    }
+
+    nav {
+        max-width: 1200px;
+        margin: auto;
+        padding: 18px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 2px;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+        transition: .3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--gold);
+    }
+
+    .menu-btn {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--gold);
+        background: none;
+        border: none;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 130px 8% 70px;
+        background:
+        linear-gradient(90deg, rgba(0,0,0,.95),
+        rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1800')
+        center/cover no-repeat;
+    }
+
+    .hero-content {
+        max-width: 650px;
+        animation: slideUp 1.2s ease;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(38px, 6vw, 70px);
+        line-height: 1.15;
+        margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+        color: var(--gold);
+    }
+
+    .hero-content p {
+        color: #ccc;
+        line-height: 1.9;
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 14px 30px;
+        background: var(--gold);
+        color: #000;
+        font-weight: 600;
+        border-radius: 4px;
+        transition: .3s;
+    }
+
+    .btn:hover {
+        background: white;
+        transform: translateY(-5px);
+    }
+
+    /* COMMON SECTION */
+
+    section {
+        padding: 90px 8%;
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+
+    .section-title span {
+        color: var(--gold);
+    }
+
+    .section-description {
+        color: #aaa;
+        margin-bottom: 45px;
+    }
+
+    /* ABOUT */
+
+    .about {
+        background: #111;
+    }
+
+    .about p {
+        max-width: 800px;
+        margin: auto;
+        line-height: 2;
+        color: #bbb;
+    }
+
+    /* PRODUCTS */
+
+    .products {
+        background: #080808;
+    }
+
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .product-card {
+        background: #151515;
+        border: 1px solid #292929;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: .4s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-12px);
+        border-color: var(--gold);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    .product-card h3 {
+        color: var(--gold);
+        margin: 20px 0 10px;
+    }
+
+    .product-card p {
+        color: #aaa;
+        padding: 0 15px 25px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+        background: #111;
+    }
+
+    .contact p {
+        color: #bbb;
+        margin: 15px 0 25px;
+    }
+
+    /* FOOTER */
+
+    footer {
+        background: #050505;
+        text-align: center;
+        padding: 25px;
+        color: #999;
+        border-top: 1px solid #222;
+    }
+
+    footer span {
+        color: var(--gold);
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(35px);
+        transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width: 768px) {
+
+        .menu-btn {
+            display: block;
+        }
+
+        .nav-links {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: #111;
+            flex-direction: column;
+            text-align: center;
+            gap: 0;
+            display: none;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .nav-links li {
+            padding: 17px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .product-container {
+            grid-template-columns: 1fr;
+        }
+
+        .section-title {
+            font-size: 28px;
+        }
+
+        .hero {
+            background-position: 60% center;
+        }
+    }
+
+    @media(min-width: 769px) and (max-width: 1024px) {
+        .product-container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header>
+    <nav>
+        <a href="#home" class="logo">ALBERTO.</a>
+
+        <button class="menu-btn"
+        id="menuBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Collections</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>
+            Discover The Art Of
+            <span>Luxury Time</span>
+        </h1>
+
+        <p>
+            Experience elegance, precision and timeless
+            craftsmanship with Alberto Watches.
+            Discover premium watches designed for
+            people who appreciate style.
+        </p>
+
+        <a href="#products" class="btn">
+            Explore Collection
+        </a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about reveal" id="about">
+
+    <h2 class="section-title">
+        About <span>Alberto</span>
+    </h2>
+
+    <p class="section-description">
+        Timeless Design. Exceptional Quality.
+    </p>
+
+    <p>
+        Alberto Watches represents elegance, innovation
+        and premium craftsmanship. Our collection
+        features luxury, classic and modern watches
+        designed to complement every lifestyle.
+        We believe that a watch is more than a timepiece;
+        it is a statement of personality and style.
+    </p>
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+
+<section class="products reveal" id="products">
+
+    <h2 class="section-title">
+        Our <span>Collections</span>
+    </h2>
+
+    <p class="section-description">
+        Explore our exclusive watch collections.
+    </p>
+
+    <div class="product-container">
+
+        <article class="product-card">
+            <img
+            src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=700"
+            alt="Elegant luxury wristwatch by Alberto"
+            loading="lazy">
+
+            <h3>Luxury Watches</h3>
+
+            <p>
+                Premium designs for a sophisticated lifestyle.
+            </p>
+        </article>
+
+        <article class="product-card">
+            <img
+            src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=700"
+            alt="Classic wristwatch with timeless design"
+            loading="lazy">
+
+            <h3>Classic Watches</h3>
+
+            <p>
+                Timeless watches inspired by classic elegance.
+            </p>
+        </article>
+
+        <article class="product-card">
+            <img
+            src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700"
+            alt="Modern premium wristwatch"
+            loading="lazy">
+
+            <h3>Modern Watches</h3>
+
+            <p>
+                Contemporary styles for modern personalities.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact reveal" id="contact">
+
+    <h2 class="section-title">
+        Contact <span>Us</span>
+    </h2>
+
+    <p>
+        Have questions about our watch collections?
+        Get in touch with our team.
+    </p>
+
+    <a href="mailto:info@example.com" class="btn">
+        Email Us
+    </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 <span>Alberto Watches</span>.
+        All Rights Reserved.
+    </p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // MOBILE NAVIGATION
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuBtn.setAttribute("aria-expanded", isOpen);
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // CLOSE MENU AFTER CLICK
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.textContent = "☰";
+        });
+    });
+
+    // SCROLL REVEAL ANIMATION
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+
+</script>
+
+</body>
+</html>
+    
